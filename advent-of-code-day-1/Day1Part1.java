@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
 
-public class Part2 {
+public class Day1Part1 {
     public static void main(String[] args) {
         /* read file */
-        List<String> input = new ArrayList<>();
+        List<String> input = new ArrayList<String>();
         try (BufferedReader br = new BufferedReader(new FileReader("./advent-of-code-day-1/input.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -30,16 +30,16 @@ public class Part2 {
 
         int product = 1;
         for (int i = 0; i < 3; i++) {
-            String minKey = "";
-            int minValue = Integer.MAX_VALUE;
+            String maxKey = "";
+            int maxValue = 0;
             for (String item : l) {
-                if (m.get(item) < minValue) {
-                    minKey = item;
-                    minValue = m.get(item);
+                if (m.get(item) > maxValue) {
+                    maxKey = item;
+                    maxValue = m.get(item);
                 }
             }
-            product *= Integer.parseInt(minKey);
-            l.remove(minKey);
+            product *= Integer.parseInt(maxKey);
+            l.remove(maxKey);
         }
 
         System.out.println(product);
